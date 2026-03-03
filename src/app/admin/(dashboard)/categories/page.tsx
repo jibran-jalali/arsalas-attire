@@ -95,6 +95,17 @@ async function updateCategory(formData: FormData) {
   revalidatePath("/categories");
 }
 
+async function deleteCategoryImage(formData: FormData) {
+  "use server";
+  const id = String(formData.get("id") || "");
+  if (!id) return;
+  const supabase = getSupabaseServerClient();
+  await supabase.from("categories").update({ image_url: null }).eq("id", id);
+  revalidatePath("/admin/categories");
+  revalidatePath("/categories");
+  revalidatePath("/");
+}
+
 export default async function AdminCategoriesPage({
   searchParams,
 }: {
@@ -148,10 +159,21 @@ export default async function AdminCategoriesPage({
                 <input suppressHydrationWarning name="name" defaultValue={category.name} className="admin-input w-full" />
                 <input suppressHydrationWarning name="slug" defaultValue={category.slug} className="admin-input w-full" />
                 <input suppressHydrationWarning type="file" name="image" accept="image/*" className="admin-input w-full pt-2" />
-                <button suppressHydrationWarning className="admin-btn-soft w-fit md:col-span-3">
-                  <Save size={14} />
-                  Save
-                </button>
+                <div className="flex flex-wrap gap-2 md:col-span-3">
+                  <button suppressHydrationWarning className="admin-btn-soft w-fit">
+                    <Save size={14} />
+                    Save
+                  </button>
+                  <button
+                    suppressHydrationWarning
+                    type="submit"
+                    formAction={deleteCategoryImage}
+                    className="admin-btn-soft w-fit border-rose-200 text-rose-700 hover:bg-rose-50"
+                  >
+                    <Trash2 size={14} />
+                    Delete Image
+                  </button>
+                </div>
               </form>
               <div>
                 <form action={deleteCategory}>

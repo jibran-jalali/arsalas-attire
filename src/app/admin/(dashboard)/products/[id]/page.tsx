@@ -39,6 +39,40 @@ async function updateProduct(formData: FormData) {
   redirect("/admin/products");
 }
 
+async function deleteProductImage(formData: FormData) {
+  "use server";
+  const productId = String(formData.get("id") || "");
+  const imageId = String(formData.get("image_id") || "");
+  if (!productId || !imageId) {
+    redirect(`/admin/products/${productId}`);
+  }
+
+  const supabase = getSupabaseServerClient();
+  await supabase.from("product_images").delete().eq("id", imageId).eq("product_id", productId);
+
+  const { data: remainingImages } = await supabase
+    .from("product_images")
+    .select("id,sort_order")
+    .eq("product_id", productId)
+    .order("sort_order", { ascending: true });
+
+  if (remainingImages?.length) {
+    for (let i = 0; i < remainingImages.length; i += 1) {
+      const img = remainingImages[i];
+      const nextOrder = i + 1;
+      if (img.sort_order !== nextOrder) {
+        await supabase.from("product_images").update({ sort_order: nextOrder }).eq("id", img.id);
+      }
+    }
+  }
+
+  revalidatePath(`/admin/products/${productId}`);
+  revalidatePath("/admin/products");
+  revalidatePath("/products");
+  revalidatePath("/");
+  redirect(`/admin/products/${productId}`);
+}
+
 async function deleteProduct(formData: FormData) {
   "use server";
   const id = String(formData.get("id") || "");
@@ -111,14 +145,6 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           <textarea required name="description" rows={5} defaultValue={product.description} className="admin-textarea w-full" />
         </label>
         <div className="space-y-2">
-          <p className="text-sm text-slate-600">Current images ({product.product_images?.length || 0}/4)</p>
-          <div className="grid gap-2 sm:grid-cols-4">
-            {(product.product_images || []).map((img) => (
-              <Image key={img.id} src={img.image_url} alt="Product" width={300} height={200} className="h-24 w-full rounded-md object-cover" />
-            ))}
-          </div>
-        </div>
-        <div className="space-y-2">
           <p className="text-sm text-slate-600">Upload more images</p>
           <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center">
             <ImagePlus size={18} className="text-slate-500" />
@@ -136,6 +162,27 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           </button>
         </div>
       </form>
+      <section className="admin-card space-y-2 p-5">
+        <p className="text-sm text-slate-600">Current images ({product.product_images?.length || 0}/4)</p>
+        <div className="grid gap-2 sm:grid-cols-4">
+          {(product.product_images || []).map((img) => (
+            <div key={img.id} className="relative">
+              <Image src={img.image_url} alt="Product" width={300} height={200} className="h-24 w-full rounded-md object-cover" />
+              <form action={deleteProductImage} className="absolute right-1 top-1">
+                <input type="hidden" name="id" value={product.id} />
+                <input type="hidden" name="image_id" value={img.id} />
+                <button
+                  type="submit"
+                  className="rounded-md bg-white/90 p-1 text-rose-700 shadow-sm hover:bg-rose-50"
+                  title="Delete image"
+                >
+                  <Trash2 size={14} />
+                </button>
+              </form>
+            </div>
+          ))}
+        </div>
+      </section>
       <form action={deleteProduct} className="admin-card p-5">
         <input type="hidden" name="id" value={product.id} />
         <button type="submit" className="admin-btn-soft border-rose-200 text-rose-700 hover:bg-rose-50">
