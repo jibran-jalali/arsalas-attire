@@ -10,7 +10,7 @@ export function AdminLogoutButton() {
     <button
       type="button"
       suppressHydrationWarning
-      className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-transparent px-3 py-2 text-xs uppercase tracking-[0.14em] text-white/80 hover:bg-white/8 hover:text-white"
+      className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-3 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-white/80 transition-all hover:-translate-y-0.5 hover:bg-white/10 hover:text-white"
       onClick={async () => {
         await fetch("/api/admin/logout", { method: "POST" });
         router.push("/admin/login");

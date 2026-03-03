@@ -36,8 +36,8 @@ export function StoreHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-black/10 ${
-        scrolled ? "bg-white/85 backdrop-blur-md" : "bg-white/95"
+      className={`sticky top-0 z-50 border-b border-black/10 transition-all ${
+        scrolled ? "bg-white/85 shadow-[0_10px_28px_rgba(0,0,0,0.08)] backdrop-blur-md" : "bg-white/95"
       }`}
     >
       <div className="lux-container flex items-center justify-between gap-3 py-3">
@@ -87,7 +87,7 @@ export function StoreHeader() {
         onClick={() => setMenuOpen(false)}
       />
       <aside
-        className={`fixed right-0 top-0 z-50 h-full w-[84%] max-w-sm bg-white p-6 transition-transform duration-300 md:hidden ${
+        className={`fixed right-0 top-0 z-50 h-full w-[84%] max-w-sm border-l border-black/10 bg-white p-6 transition-transform duration-300 md:hidden ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -99,7 +99,7 @@ export function StoreHeader() {
             className="flex h-10 w-10 items-center justify-center rounded-md border border-black/15 text-xl"
             aria-label="Close menu"
           >
-            ×
+            x
           </button>
         </div>
         <nav className="space-y-2">

@@ -6,13 +6,12 @@ type AdminPageHeaderProps = {
 
 export function AdminPageHeader({ title, subtitle, actions }: AdminPageHeaderProps) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-4">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-semibold tracking-tight text-[#0f172a]">{title}</h1>
-        {subtitle ? <p className="text-sm text-slate-500">{subtitle}</p> : null}
+    <div className="flex flex-wrap items-start justify-between gap-5">
+      <div className="space-y-2">
+        <h1 className="text-3xl font-semibold leading-tight tracking-[-0.02em] text-slate-900">{title}</h1>
+        {subtitle ? <p className="max-w-2xl text-sm leading-7 text-slate-600">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
     </div>
   );
 }
-

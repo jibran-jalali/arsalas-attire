@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export function StoreFooter() {
   return (
-    <footer className="mt-20 bg-black text-white">
-      <div className="lux-container grid gap-10 py-16 md:grid-cols-4">
+    <footer className="mt-24 bg-black text-white">
+      <div className="lux-container grid gap-10 py-18 md:grid-cols-4">
         <div className="space-y-3 md:col-span-1">
           <h3 className="text-3xl">Arsala&apos;s Attire</h3>
           <p className="text-sm text-white/75">Pakistani women&apos;s fashion, curated for the US market.</p>
@@ -38,10 +38,9 @@ export function StoreFooter() {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/15 py-5 text-center text-xs tracking-[0.18em] text-white/55">
+      <div className="border-t border-white/15 py-6 text-center text-xs tracking-[0.18em] text-white/55">
         Copyright {new Date().getFullYear()} Arsala&apos;s Attire
       </div>
     </footer>
   );
 }
-

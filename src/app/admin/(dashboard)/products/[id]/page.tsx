@@ -114,24 +114,24 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     <div className="space-y-6">
       <AdminPageHeader title="Edit Product" subtitle="Update details, images, and sale status." />
       <form action={updateProduct} className="admin-card grid gap-5 p-6">
-        <input type="hidden" name="id" value={product.id} />
-        <input type="hidden" name="existingCount" value={product.product_images?.length || 0} />
+        <input suppressHydrationWarning type="hidden" name="id" value={product.id} />
+        <input suppressHydrationWarning type="hidden" name="existingCount" value={product.product_images?.length || 0} />
         <div className="grid gap-4 md:grid-cols-2">
           <label className="space-y-1 text-sm">
             <span className="text-slate-600">Title</span>
-            <input required name="title" defaultValue={product.title} className="admin-input w-full" />
+            <input suppressHydrationWarning required name="title" defaultValue={product.title} className="admin-input w-full" />
           </label>
           <label className="space-y-1 text-sm">
             <span className="text-slate-600">Price (USD)</span>
-            <input required type="number" step="0.01" name="price" defaultValue={product.price} className="admin-input w-full" />
+            <input suppressHydrationWarning required type="number" step="0.01" name="price" defaultValue={product.price} className="admin-input w-full" />
           </label>
           <label className="space-y-1 text-sm">
             <span className="text-slate-600">Size</span>
-            <input required name="size" defaultValue={product.size} className="admin-input w-full" />
+            <input suppressHydrationWarning required name="size" defaultValue={product.size} className="admin-input w-full" />
           </label>
           <label className="space-y-1 text-sm">
             <span className="text-slate-600">Category</span>
-            <select required name="category_id" defaultValue={product.category_id} className="admin-select w-full">
+            <select suppressHydrationWarning required name="category_id" defaultValue={product.category_id} className="admin-select w-full">
               {(categories || []).map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.name}
@@ -142,21 +142,21 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         </div>
         <label className="space-y-1 text-sm">
           <span className="text-slate-600">Description</span>
-          <textarea required name="description" rows={5} defaultValue={product.description} className="admin-textarea w-full" />
+          <textarea suppressHydrationWarning required name="description" rows={5} defaultValue={product.description} className="admin-textarea w-full" />
         </label>
         <div className="space-y-2">
           <p className="text-sm text-slate-600">Upload more images</p>
           <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center">
             <ImagePlus size={18} className="text-slate-500" />
             <span className="text-sm text-slate-600">Drop images here or click to upload</span>
-            <input type="file" name="images" multiple accept="image/*" className="hidden" />
+            <input suppressHydrationWarning type="file" name="images" multiple accept="image/*" className="hidden" />
           </label>
         </div>
         <label className="flex items-center gap-2 text-sm text-slate-700">
-          <input type="checkbox" name="is_active" defaultChecked={product.is_active} className="h-4 w-4 rounded border-slate-300" /> Active product
+          <input suppressHydrationWarning type="checkbox" name="is_active" defaultChecked={product.is_active} className="h-4 w-4 rounded border-slate-300" /> Active product
         </label>
         <div className="flex flex-wrap gap-2">
-          <button className="admin-btn w-fit">
+          <button suppressHydrationWarning className="admin-btn w-fit">
             <Save size={14} />
             Save Changes
           </button>
@@ -169,9 +169,10 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
             <div key={img.id} className="relative">
               <Image src={img.image_url} alt="Product" width={300} height={200} className="h-24 w-full rounded-md object-cover" />
               <form action={deleteProductImage} className="absolute right-1 top-1">
-                <input type="hidden" name="id" value={product.id} />
-                <input type="hidden" name="image_id" value={img.id} />
+                <input suppressHydrationWarning type="hidden" name="id" value={product.id} />
+                <input suppressHydrationWarning type="hidden" name="image_id" value={img.id} />
                 <button
+                  suppressHydrationWarning
                   type="submit"
                   className="rounded-md bg-white/90 p-1 text-rose-700 shadow-sm hover:bg-rose-50"
                   title="Delete image"
@@ -184,8 +185,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         </div>
       </section>
       <form action={deleteProduct} className="admin-card p-5">
-        <input type="hidden" name="id" value={product.id} />
-        <button type="submit" className="admin-btn-soft border-rose-200 text-rose-700 hover:bg-rose-50">
+        <input suppressHydrationWarning type="hidden" name="id" value={product.id} />
+        <button suppressHydrationWarning type="submit" className="admin-btn-soft border-rose-200 text-rose-700 hover:bg-rose-50">
           <Trash2 size={14} />
           Delete Permanently
         </button>

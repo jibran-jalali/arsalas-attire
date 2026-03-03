@@ -18,10 +18,13 @@ async function updateOrder(formData: FormData) {
       shipping_carrier: String(formData.get("shipping_carrier") || "") || null,
       shipping_tracking: String(formData.get("shipping_tracking") || "") || null,
       shipping_notes: String(formData.get("shipping_notes") || "") || null,
+      admin_notes: String(formData.get("admin_notes") || "") || null,
     })
     .eq("id", id);
 
   revalidatePath(`/admin/orders/${id}`);
+  revalidatePath("/admin/orders");
+  revalidatePath("/admin/orders/payments");
   revalidatePath("/track");
   redirect(`/admin/orders/${id}`);
 }
@@ -34,6 +37,7 @@ async function quickStatusUpdate(formData: FormData) {
   await supabase.from("orders").update({ status }).eq("id", id);
   revalidatePath(`/admin/orders/${id}`);
   revalidatePath("/admin/orders");
+  revalidatePath("/admin/orders/payments");
   revalidatePath("/track");
   redirect(`/admin/orders/${id}`);
 }
@@ -44,6 +48,7 @@ async function deleteCustomerOrder(formData: FormData) {
   const supabase = getSupabaseServerClient();
   await supabase.from("orders").delete().eq("id", id);
   revalidatePath("/admin/orders");
+  revalidatePath("/admin/orders/payments");
   revalidatePath("/track");
   redirect("/admin/orders");
 }
@@ -53,7 +58,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
   const supabase = getSupabaseServerClient();
   const { data: order } = await supabase
     .from("orders")
-    .select("id,order_id,status,name,email,phone,address_line1,address_line2,city,state,zip,payment_screenshot_url,payment_marked_at,shipping_carrier,shipping_tracking,shipping_notes,order_items(title_snapshot,price_snapshot)")
+    .select("id,order_id,status,name,email,phone,address_line1,address_line2,city,state,zip,admin_notes,payment_screenshot_url,payment_marked_at,shipping_carrier,shipping_tracking,shipping_notes,order_items(title_snapshot,price_snapshot)")
     .eq("id", id)
     .single();
 
@@ -142,6 +147,16 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
         <label className="space-y-1 text-sm">
           <span className="text-slate-600">Shipping Notes</span>
           <textarea name="shipping_notes" defaultValue={order.shipping_notes || ""} rows={4} placeholder="Shipping notes" className="admin-textarea w-full" />
+        </label>
+        <label className="space-y-1 text-sm">
+          <span className="text-slate-600">Internal Admin Notes</span>
+          <textarea
+            name="admin_notes"
+            defaultValue={order.admin_notes || ""}
+            rows={4}
+            placeholder="Private notes for team use only."
+            className="admin-textarea w-full"
+          />
         </label>
         <button className="admin-btn w-fit">Save</button>
       </form>
